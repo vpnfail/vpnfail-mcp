@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a reproducible non-sensitive problem.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, private URLs, personal data, or exploit details. Use SECURITY.md for security reports."
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true

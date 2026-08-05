@@ -1,0 +1,26 @@
+name: Extraction failure
+description: Report a reproducible public-page extraction problem.
+title: "Extraction failure: "
+labels: ["extraction"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, private URLs, personal data, or sensitive target content."
+  - type: input
+    id: url
+    attributes:
+      label: Sanitized or harmless URL
+      description: Use a harmless reproducible URL when possible.
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: Requested output
+      options: [markdown, text, html]
+  - type: textarea
+    id: result
+    attributes:
+      label: Sanitized result and expected behavior
+    validations:
+      required: true

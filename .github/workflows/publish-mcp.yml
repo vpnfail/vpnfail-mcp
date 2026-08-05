@@ -1,0 +1,25 @@
+name: Publish MCP Registry metadata
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate server metadata
+        run: |
+          python3 -m pip install jsonschema
+          ./scripts/validate-server-json.sh
+      - name: Publish through MCP Registry OIDC
+        run: npx --yes mcp-publisher@latest publish

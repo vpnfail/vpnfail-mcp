@@ -1,0 +1,12 @@
+# VPN.FAIL MCP
+
+VPN.FAIL MCP is a public-beta remote MCP server for fetching public HTTP(S) pages through a rotating proxy pool.
+
+- Endpoint: https://mcp.vpn.fail/mcp
+- Transport: Streamable HTTP
+- Authentication: no account or API key required
+- Tools: scrape, usage, service_status
+- Public docs: https://github.com/vpnfail/vpnfail-mcp
+- Installation notes: https://github.com/vpnfail/vpnfail-mcp/blob/main/llms-install.md
+
+Use `scrape` with a URL and optional `output` value of `markdown`, `text`, or `html`. Public-beta quotas apply per source IP address. Do not represent this service as anonymous, guaranteed, browser-rendered, or an access-control bypass.

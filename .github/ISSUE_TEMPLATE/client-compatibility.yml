@@ -1,0 +1,27 @@
+name: Client compatibility
+description: Share a tested client setup or compatibility problem.
+title: "Client compatibility: "
+labels: ["compatibility"]
+body:
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Sanitized configuration
+      description: Never include tokens, credentials, or personal paths.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verified actions
+      options:
+        - label: Tools were listed.
+        - label: service_status succeeded.
+        - label: usage succeeded.
+        - label: scrape succeeded against https://example.com.
