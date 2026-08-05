@@ -13,13 +13,18 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
         with:
-          node-version: '22'
+          python-version: '3.12'
       - name: Validate server metadata
         run: |
-          python3 -m pip install jsonschema
+          python -m pip install jsonschema
           ./scripts/validate-server-json.sh
-      - name: Publish through MCP Registry OIDC
-        run: npx --yes mcp-publisher@latest publish
+      - name: Install MCP Registry publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+      - name: Authenticate through GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server metadata
+        run: ./mcp-publisher publish
