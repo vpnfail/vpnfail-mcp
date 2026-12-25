@@ -2,6 +2,8 @@
 
 # VPN.FAIL MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vpnfail-vpnfail-mcp-13565bb2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vpnfail-vpnfail-mcp-13565bb2)
+
 Free remote MCP server for fetching public web pages through a rotating proxy pool.
 
 ![Public beta](https://img.shields.io/badge/status-public%20beta-2f855a)
